@@ -1,0 +1,14 @@
+@page
+@model EntraFederationDemo.Pages.LoginModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<h2>Login</h2>
+
+<form method="post">
+    <label>Email (used as Entra login_hint):</label><br />
+    <input type="email" name="Email" required style="width: 360px;" />
+    <br /><br />
+    <button type="submit">Continue to Entra</button>
+</form>

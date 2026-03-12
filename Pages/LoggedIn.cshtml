@@ -1,0 +1,27 @@
+@page
+@model EntraFederationDemo.Pages.LoggedInModel
+@{
+    ViewData["Title"] = "Logged In";
+}
+
+<h2>Logged In</h2>
+
+<p><b>User:</b> @User.Identity?.Name</p>
+
+<form method="post" asp-page="/Logout">
+    <button type="submit">Logout</button>
+</form>
+
+<hr />
+
+<h3>ID Token (raw)</h3>
+<pre style="white-space: pre-wrap;">@Model.IdTokenRaw</pre>
+
+<h3>JWT Header (decoded)</h3>
+<pre style="white-space: pre-wrap;">@Model.JwtHeaderJson</pre>
+
+<h3>JWT Payload (decoded)</h3>
+<pre style="white-space: pre-wrap;">@Model.JwtPayloadJson</pre>
+
+<h3>Claims (from token)</h3>
+<pre style="white-space: pre-wrap;">@Model.ClaimsJson</pre>

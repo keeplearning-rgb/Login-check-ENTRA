@@ -1,0 +1,21 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<h2>Home</h2>
+
+@if (User.Identity?.IsAuthenticated ?? false)
+{
+    <p>You are logged in as <b>@User.Identity?.Name</b></p>
+    <a href="/LoggedIn">Go to LoggedIn page (view token)</a>
+
+    <form method="post" action="/Logout" style="margin-top: 12px;">
+        <button type="submit">Logout</button>
+    </form>
+}
+else
+{
+    <a href="/Login">Login</a>
+}
